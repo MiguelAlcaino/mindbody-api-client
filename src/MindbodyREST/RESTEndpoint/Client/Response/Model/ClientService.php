@@ -39,6 +39,10 @@ class ClientService
     #[Serializer\SerializedName('ProductId')]
     private int $productId;
 
+    #[Serializer\SerializedName('Program')]
+    #[Serializer\Type(ServiceProgram::class)]
+    private ?ServiceProgram $program = null;
+
     public function getActiveDate(): DateTimeImmutable
     {
         return $this->activeDate;
@@ -87,5 +91,13 @@ class ClientService
     public function getProductId(): int
     {
         return $this->productId;
+    }
+
+    /**
+     * The service category this pricing option belongs to. Null when Mindbody leaves it out.
+     */
+    public function getProgram(): ?ServiceProgram
+    {
+        return $this->program;
     }
 }

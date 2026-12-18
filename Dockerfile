@@ -1,4 +1,4 @@
-FROM php:8.4-cli-alpine3.23
+FROM php:8.4-cli-alpine
 
 RUN apk add --no-cache libxml2-dev \
     && docker-php-ext-install dom xml
